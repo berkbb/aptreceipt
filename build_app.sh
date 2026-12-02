@@ -27,6 +27,8 @@ xcodebuild \
   -derivedDataPath "$DERIVED_DATA_PATH" \
   -destination "platform=macOS" \
   -quiet \
+  ARCHS=arm64 \
+  EXCLUDED_ARCHS=x86_64 \
   CONFIGURATION_BUILD_DIR="$PWD/$PRODUCTS_DIR" \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
@@ -45,6 +47,11 @@ codesign --force --deep --sign - --timestamp=none \
   --entitlements "$ENTITLEMENTS" \
   "$FINAL_APP_PATH"
 codesign --verify --deep --strict "$FINAL_APP_PATH"
+ARCHS="$(lipo -archs "$FINAL_APP_PATH/Contents/MacOS/$APP_NAME")"
+if [[ "$ARCHS" != "arm64" ]]; then
+  echo "Unexpected architectures ($ARCHS); expected arm64 only" >&2
+  exit 1
+fi
 
 VERSION="$(defaults read "$PWD/$FINAL_APP_PATH/Contents/Info" CFBundleShortVersionString)"
 DMG_NAME="$APP_NAME-$VERSION.dmg"

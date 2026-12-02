@@ -93,7 +93,7 @@ A modern, native macOS application to effortlessly generate, manage, and export 
 ## Requirements
 
 - macOS 13.0 (Ventura) or later
-- Apple Silicon or Intel Mac
+- Apple Silicon (`arm64`) Mac
 
 ---
 
